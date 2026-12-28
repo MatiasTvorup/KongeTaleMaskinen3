@@ -3,7 +3,8 @@ import { ref, watchEffect } from 'vue'
 
 let props = defineProps(
     {
-        defaultValue: { type: String }
+        defaultValue: { type: Array<String> },
+        cutoff: { type: Number }
     }
 );
 
@@ -21,8 +22,8 @@ function cutoffInputChanged(e: any) {
 
 <template>
     <div>
-        <input :text="props.defaultValue" @input="wordInputChanged" placeholder="Words to count">
-        <input @input="cutoffInputChanged" type="number" step="0.5" placeholder="Cutoff Value">
+        <input :value=props.defaultValue @input="wordInputChanged" placeholder="Words to count">
+        <input :value=props.cutoff @input="cutoffInputChanged" type="number" step="0.5" placeholder="Cutoff Value">
     </div>
 
 </template>

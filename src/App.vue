@@ -65,18 +65,6 @@ dataList.value.set(++id, { words: ['Færøerne'], cutoff: 1.5 });
 dataList.value.set(++id, { words: ['Kronprinsen'], cutoff: 1.5 });
 dataList.value.set(++id, { words: ['Nytårshilsen'], cutoff: 0.5 });
 
-/* 
-Mary - 3,5 - 96%
-Europa - 3,5 - 92%
-Nytår - 2,5 - 74%
-Grønland - 1,5 - 70%
-Tak - 4,5 - 66%
-Verden - 2,5 - 66%
-Familie(r) - 3,5 - 59%
-Færøerne - 1,5 - 59%
-Danmark(s) - 7,5 - 51%
-
-*/
 </script>
 
 
@@ -86,12 +74,12 @@ Danmark(s) - 7,5 - 51%
     <h1 class="font-bold underline">💂 KongeTaleMaskinen3 - 2026 Edition 💂</h1>
 
     <!-- <div>
-      <button @click="onMore">More</button>
-      <button @click="onLess">Less</button>
-    </div>
+      <Button @click="onMore">More</Button>
+      <Button @click="onLess">Less</Button>
+    </div> -->
 
-    <Input v-for="[key, value] in dataList" :key="key" @words-changed="onWordInputChanged($event, key)"
-      @cutoff-changed="onCutoffInputChanged($event, key)" :default-value=value.words[0] /> -->
+    <Input v-for="[key, value] in dataList" :defaultValue="value.words" :cutoff="value.cutoff"
+      @words-changed="onWordInputChanged($event, key)" @cutoff-changed="onCutoffInputChanged($event, key)" />
 
     <Graph v-for="[key, value] in dataList" :key="key" :words="value.words" :cutoff="value.cutoff" />
   </div>
