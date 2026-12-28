@@ -31,7 +31,7 @@ const doughnutData = ref({
     labels: ['Over', 'Under'],
     datasets: [
         {
-            backgroundColor: ['#0000AA', '#000055'],
+            backgroundColor: ['#000088', '#880000'],
             data: [0, 0]
         }
     ]
@@ -61,7 +61,7 @@ watchEffect(() => {
         labels: ['Over', 'Under'],
         datasets: [
             {
-                backgroundColor: ['#0000AA', '#000055'],
+                backgroundColor: ['#000088', '#880000'],
                 data: [over, under]
             }
         ]
@@ -74,13 +74,13 @@ watchEffect(() => {
 
 const chartData = ref({
     labels: KT3Utils.timeline(),
-    datasets: [{ data: KT3Utils.wordTimeLine(props.words), backgroundColor: ['#0000AA'] }]
+    datasets: [{ data: KT3Utils.wordTimeLine(props.words), backgroundColor: KT3Utils.royalColors() }]
 });
 
 watchEffect(() => {
     chartData.value = {
         labels: KT3Utils.timeline(),
-        datasets: [{ data: KT3Utils.wordTimeLine(props.words), backgroundColor: ['#0000AA'] }]
+        datasets: [{ data: KT3Utils.wordTimeLine(props.words), backgroundColor: KT3Utils.royalColors() }]
     }
 
     titles.value = [];

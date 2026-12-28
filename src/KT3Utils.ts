@@ -158,6 +158,19 @@ module KT3Utils {
         return wordOccurence;
     }
 
+    export function royalColors(): Array<string> {
+        let colors: Array<string> = [];
+        for (let year = 1998; year <= 2025; year++) {
+            if (year <= 2023) {
+                colors.push('#edd309')
+            }
+            else {
+                colors.push('#00a60b')
+            }
+        }
+        return colors;
+    }
+
 }
 
 export default KT3Utils
