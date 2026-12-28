@@ -53,16 +53,17 @@ function onCutoffInputChanged(cutoffValue: number, index: number) {
 
 let id: number = 0;
 
-dataList.value.set(++id, { words: ['danmark', 'danmarks'], cutoff: 7.5 });
+dataList.value.set(++id, { words: ['danmark', 'danmarks'], cutoff: 5.5 });
 dataList.value.set(++id, { words: ['danmark', 'danmarks'], cutoff: 6.5 });
-dataList.value.set(++id, { words: ['tak'], cutoff: 4.5 });
-dataList.value.set(++id, { words: ['Mary'], cutoff: 3.5 });
-dataList.value.set(++id, { words: ['Familie', 'Familier'], cutoff: 3.5 });
-dataList.value.set(++id, { words: ['Europa'], cutoff: 3.5 });
+dataList.value.set(++id, { words: ['Mary'], cutoff: 4.5 });
+dataList.value.set(++id, { words: ['tak', 'takke'], cutoff: 4.5 });
+dataList.value.set(++id, { words: ['Grønland', 'Grønlands'], cutoff: 3.5 });
 dataList.value.set(++id, { words: ['Verden'], cutoff: 2.5 });
-dataList.value.set(++id, { words: ['Nytår'], cutoff: 2.5 });
-dataList.value.set(++id, { words: ['Grønland'], cutoff: 1.5 });
+dataList.value.set(++id, { words: ['Europa'], cutoff: 2.5 });
+dataList.value.set(++id, { words: ['Familie', 'Familier'], cutoff: 2.5 });
 dataList.value.set(++id, { words: ['Færøerne'], cutoff: 1.5 });
+dataList.value.set(++id, { words: ['Kronprinsen'], cutoff: 1.5 });
+dataList.value.set(++id, { words: ['Nytårshilsen'], cutoff: 0.5 });
 
 /* 
 Mary - 3,5 - 96%

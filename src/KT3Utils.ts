@@ -1,3 +1,4 @@
+import t2025 from './taler/2025.ts'
 import t2024 from './taler/2024.ts'
 import t2023 from './taler/2023.ts'
 import t2022 from './taler/2022.ts'
@@ -91,7 +92,8 @@ module KT3Utils {
             2021,
             2022,
             2023,
-            2024
+            2024,
+            2025
         ];
     }
 
@@ -123,7 +125,8 @@ module KT3Utils {
             t2021,
             t2022,
             t2023,
-            t2024
+            t2024,
+            t2025
         ]
     }
 
@@ -131,14 +134,14 @@ module KT3Utils {
         let wordOccurence: Array<number> = [];
 
         if (words.length == 0) {
-            for (let year = 0; year <= 2024 - 1998; year++) {
+            for (let year = 0; year <= 2025 - 1998; year++) {
                 wordOccurence.push(0);
             }
 
             return wordOccurence;
         }
 
-        for (let year = 0; year <= 2024 - 1998; year++) {
+        for (let year = 0; year <= 2025 - 1998; year++) {
             let speech: string = speeches()[year]!;
             let occurences: Map<string, number> = countOccurences(cleanString(speech));
             let count: number = 0;
