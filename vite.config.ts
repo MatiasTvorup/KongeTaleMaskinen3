@@ -12,7 +12,7 @@ export default defineConfig({
     vueDevTools(),
     tailwindcss(),
   ],
-  base: 'KongeTaleMaskinen3',
+  base: 'https://matiastvorup.github.io/KongeTaleMaskinen3/',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
