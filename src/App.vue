@@ -83,7 +83,7 @@ Danmark(s) - 7,5 - 51%
 <template>
   <div class="flex flex-col min-h-screen justify-center items-center bg-gray-300">
 
-    <h1 class="font-bold underline">KongeTaleMaskinen3</h1>
+    <h1 class="font-bold underline">💂 KongeTaleMaskinen3 - 2026 Edition 💂</h1>
 
     <!-- <div>
       <button @click="onMore">More</button>
