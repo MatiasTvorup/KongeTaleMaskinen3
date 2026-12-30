@@ -56,6 +56,7 @@ let id: number = 0;
 dataList.value.set(++id, { words: ['danmark', 'danmarks'], cutoff: 5.5 });
 dataList.value.set(++id, { words: ['danmark', 'danmarks'], cutoff: 6.5 });
 dataList.value.set(++id, { words: ['Mary'], cutoff: 4.5 });
+dataList.value.set(++id, { words: ['Mary'], cutoff: 5.5 });
 dataList.value.set(++id, { words: ['tak', 'takke'], cutoff: 4.5 });
 dataList.value.set(++id, { words: ['Grønland', 'Grønlands'], cutoff: 3.5 });
 dataList.value.set(++id, { words: ['Verden'], cutoff: 2.5 });
