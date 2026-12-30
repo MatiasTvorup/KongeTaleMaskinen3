@@ -21,7 +21,7 @@ let dataList = ref(new Array<dataListEntry>)
 function onWordInputChanged(inputWords: string, oldEntry: dataListEntry) {
   const currentIndex = dataList.value.findIndex((entry) => entry == oldEntry);
   if (currentIndex == -1) {
-    console.log("FUCK!");
+    // console.log("FUCK!");
     return;
   }
 
@@ -62,7 +62,7 @@ function onWordInputChanged(inputWords: string, oldEntry: dataListEntry) {
 function onCutoffInputChanged(cutoffValue: number, oldEntry: dataListEntry) {
   const currentIndex = dataList.value.findIndex((entry) => entry == oldEntry);
   if (currentIndex == -1) {
-    console.log("FUCK!");
+    // console.log("FUCK!");
     return;
   }
 
