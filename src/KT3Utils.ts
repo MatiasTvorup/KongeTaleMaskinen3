@@ -30,7 +30,6 @@ import { isBreakStatement } from 'typescript'
 
 module KT3Utils {
 
-
     export function cleanString(str: string) {
         str = str.toUpperCase();
         str = str.replaceAll(".", " ");

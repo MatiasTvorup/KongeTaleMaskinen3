@@ -15,14 +15,14 @@ function wordInputChanged(e: any) {
 }
 
 function cutoffInputChanged(e: any) {
-    emit('cutoffChanged', e.target.value);
+    emit('cutoffChanged', parseFloat(e.target.value));
 }
 </script>
 
 
 <template>
     <div>
-        <input :value=props.defaultValue @input="wordInputChanged" placeholder="Words to count">
+        <input :defaultValue=props.defaultValue @input="wordInputChanged" placeholder="Words to count">
         <input :value=props.cutoff @input="cutoffInputChanged" type="number" step="0.5" placeholder="Cutoff Value">
     </div>
 

@@ -30,7 +30,7 @@ function onWordInputChanged(inputWords: string, index: number) {
   if (!dataList.value.has(index)) return;
 
   inputWords = KT3Utils.cleanString(inputWords);
-  let splitWords: Array<string> = inputWords.split(" ");
+  let splitWords: Array<string> = inputWords.split(/[\s,]+/);
 
   let cleanWords: Array<string> = [];
   splitWords.forEach((word) => {
@@ -78,8 +78,8 @@ dataList.value.set(++id, { words: ['Nytårshilsen'], cutoff: 0.5 });
       <Button @click="onLess">Less</Button>
     </div> -->
 
-    <!-- <Input v-for="[key, value] in dataList" :defaultValue="value.words" :cutoff="value.cutoff"
-      @words-changed="onWordInputChanged($event, key)" @cutoff-changed="onCutoffInputChanged($event, key)" />-->
+    <Input v-for="[key, value] in dataList" :defaultValue="value.words" :cutoff="value.cutoff"
+      @words-changed="onWordInputChanged($event, key)" @cutoff-changed="onCutoffInputChanged($event, key)" />
 
     <Graph v-for="[key, value] in dataList" :key="key" :words="value.words" :cutoff="value.cutoff" />
   </div>
