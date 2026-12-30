@@ -12,6 +12,9 @@ let props = defineProps(
     {
         words: { type: Array<string>, required: true },
         cutoff: { type: Number, required: true },
+        wordCountTimeline: { type: Array<number>, required: true },
+        countOver: { type: Number, required: true },
+        countUnder: { type: Number, required: true },
     }
 );
 
@@ -24,7 +27,7 @@ const doughnutData = ref({
     datasets: [
         {
             backgroundColor: ['#000088', '#880000'],
-            data: [0, 0]
+            data: [props.countOver, props.countUnder]
         }
     ]
 });
@@ -35,44 +38,30 @@ const doughnutOptions = {
 }
 
 watchEffect(() => {
-    let wordCount: Array<number> = KT3Utils.wordTimeLine(props.words);
-
-    let over: number = 0;
-    let under: number = 0;
-
-    wordCount.forEach((count) => {
-        if (count > props.cutoff) {
-            over++;
-        }
-        if (count < props.cutoff) {
-            under++;
-        }
-    });
-
     doughnutData.value = {
         labels: ['Over', 'Under'],
         datasets: [
             {
                 backgroundColor: ['#000088', '#880000'],
-                data: [over, under]
+                data: [props.countOver, props.countUnder]
             }
         ]
     };
 
-    let total = over + under;
-    percentageOver.value = over / total * 100;
-    percentageUnder.value = under / total * 100;
+    let total = props.countOver + props.countUnder;
+    percentageOver.value = props.countOver / total * 100;
+    percentageUnder.value = props.countUnder / total * 100;
 })
 
 const chartData = ref({
     labels: KT3Utils.timeline(),
-    datasets: [{ data: KT3Utils.wordTimeLine(props.words), backgroundColor: KT3Utils.royalColors() }]
+    datasets: [{ data: props.wordCountTimeline, backgroundColor: KT3Utils.royalColors() }]
 });
 
 watchEffect(() => {
     chartData.value = {
         labels: KT3Utils.timeline(),
-        datasets: [{ data: KT3Utils.wordTimeLine(props.words), backgroundColor: KT3Utils.royalColors() }]
+        datasets: [{ data: props.wordCountTimeline, backgroundColor: KT3Utils.royalColors() }]
     }
 
     titles.value = [];
