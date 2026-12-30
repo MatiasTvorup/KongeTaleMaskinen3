@@ -3,8 +3,10 @@ import { ref, watchEffect } from 'vue'
 import KT3Utils from './KT3Utils.ts';
 import { Bar, Doughnut } from 'vue-chartjs';
 import { Chart, CategoryScale, ArcElement, Tooltip, Legend } from 'chart.js/auto'
+import AnnotationPlugin from 'chartjs-plugin-annotation';
 
 Chart.register(CategoryScale, ArcElement, Tooltip, Legend);
+Chart.register(AnnotationPlugin);
 
 let props = defineProps(
     {
@@ -16,16 +18,6 @@ let props = defineProps(
 let titles = ref(props.words);
 let percentageOver = ref(0);
 let percentageUnder = ref(0);
-
-const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: true,
-    plugins: {
-        legend: { display: false, },
-    }
-};
-
-
 
 const doughnutData = ref({
     labels: ['Over', 'Under'],
@@ -87,6 +79,44 @@ watchEffect(() => {
     props.words.forEach((word) => {
         titles.value.push(word.toUpperCase());
     });
+});
+
+const chartOptions = ref({
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+        legend: { display: false, },
+        annotation: {
+            annotations: {
+                line: {
+                    scaleID: 'y',
+                    value: props.cutoff,
+                    borderWidth: 2,
+                    borderColor: 'red'
+                },
+            },
+        },
+    },
+});
+
+watchEffect(() => {
+    chartOptions.value = {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: { display: false, },
+            annotation: {
+                annotations: {
+                    line: {
+                        scaleID: 'y',
+                        value: props.cutoff,
+                        borderWidth: 2,
+                        borderColor: 'red'
+                    },
+                },
+            },
+        },
+    }
 });
 
 </script>
