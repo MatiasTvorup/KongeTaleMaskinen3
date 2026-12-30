@@ -122,7 +122,7 @@ watchEffect(() => {
 </script>
 
 <template>
-    <div class=" bg-gray-100 outline-solid outline-black flex w-5/6 m-4">
+    <div class=" bg-gray-100 outline-solid outline-black outline-1 flex my-4">
         <div class="w-4/6">
             <Bar :data=chartData :options=chartOptions></Bar>
             <div class="w-1/2">

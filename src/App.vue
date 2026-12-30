@@ -69,19 +69,29 @@ dataList.value.set(++id, { words: ['Nytårshilsen'], cutoff: 0.5 });
 
 
 <template>
-  <div class="flex flex-col min-h-screen justify-center items-center bg-gray-300">
-
-    <h1 class="font-bold underline">💂 KongeTaleMaskinen3 - 2026 Edition 💂</h1>
+  <h1 class="flex bg-gray-300 justify-center font-bold underline">💂 KongeTaleMaskinen3 - 2026 Edition 💂</h1>
+  <div class="grid grid-cols-1 lg:grid-cols-8 gap-4 bg-gray-300">
 
     <!-- <div>
       <Button @click="onMore">More</Button>
       <Button @click="onLess">Less</Button>
     </div> -->
 
-    <Input v-for="[key, value] in dataList" :defaultValue="value.words" :cutoff="value.cutoff"
-      @words-changed="onWordInputChanged($event, key)" @cutoff-changed="onCutoffInputChanged($event, key)" />
+    <div class="sticky lg:col-span-3 my-3 ml-3">
+      <Input v-for="[key, value] in dataList" :defaultValue="value.words" :cutoff="value.cutoff"
+        @words-changed="onWordInputChanged($event, key)" @cutoff-changed="onCutoffInputChanged($event, key)" />
+    </div>
 
-    <Graph v-for="[key, value] in dataList" :key="key" :words="value.words" :cutoff="value.cutoff" />
+
+
+
+    <div class="mr-3 lg:col-span-5">
+      <Graph v-for="[key, value] in dataList" :key="key" :words="value.words" :cutoff="value.cutoff" />
+    </div>
+
+
+
+
   </div>
 </template>
 

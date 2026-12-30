@@ -21,9 +21,11 @@ function cutoffInputChanged(e: any) {
 
 
 <template>
-    <div>
-        <input :defaultValue=props.defaultValue @input="wordInputChanged" placeholder="Words to count">
-        <input :value=props.cutoff @input="cutoffInputChanged" type="number" step="0.5" placeholder="Cutoff Value">
+    <div class="my-1">
+        <input class="bg-gray-100 outline-solid outline-1 outline-black" :defaultValue=props.defaultValue
+            @input="wordInputChanged" placeholder="Words to count">
+        <input class="bg-gray-100 outline-solid outline-1 outline-black" :value=props.cutoff @input="cutoffInputChanged"
+            type="number" step="0.5" placeholder="Cutoff Value">
     </div>
 
 </template>
